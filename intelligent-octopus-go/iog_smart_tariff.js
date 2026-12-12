@@ -76,7 +76,7 @@ cb(t, t ? null : "no token");
 function checkDispatch(nowSec, cb, again) {
 getToken(function (token, e) {
 if (!token) { print("Dispatch skipped (auth): " + e); cb(false); return; }
-gql("query($a:String!){plannedDispatches(accountNumber:$a){start end meta{source}}}", { a: CONFIG.account }, token, function (d, e2) {
+gql("query($a:String!){plannedDispatches(accountNumber:$a){start end delta meta{source location}}}", { a: CONFIG.account }, token, function (d, e2) {
 if (e2) {
 tok = "";
 if (!again) { checkDispatch(nowSec, cb, true); return; }
