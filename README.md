@@ -9,10 +9,10 @@ Unit rate only. Shelly's live tariff takes a price and has no standing charge, s
 
 ## Setup (Intelligent Octopus Go)
 
-1. In Shelly Cloud, enable Live Tariff and copy the URL it gives you into `shellyTariffUrl`.
-2. Put your Octopus API key and account number in `apiKey` and `accountNumber` (Octopus account, API access). Keep them out of any public copy.
-3. Check `baseUrl` matches your tariff and region (the letter before the last dash, A here).
-4. Set `powerComponent` to the relay measuring the charger, paste into a script on a Shelly Gen2/3 device, enable "Run on startup".
+1. In Shelly Cloud, enable Live Tariff and copy the URL it gives you into `tariffUrl`.
+2. Put your Octopus API key and account number in `apiKey` and `account` (Octopus account, API access). Keep them out of any public copy.
+3. Check `base` matches your tariff and region (the letter before the last slash, A here).
+4. The script watches `switch:0` as the charger relay. Paste it into a script on a Shelly Gen2/3 device and enable "Run on startup".
 
 ## How the price is chosen
 
@@ -24,4 +24,4 @@ Octopus bills a half-hour block at the cheap rate if the car charged at all in i
 
 ## Caveats
 
-Tested on a Shelly Plus 1PM, firmware 1.7.6. The Shelly script engine has no Date.toISOString, so dates are done by hand. Shelly Cloud rate-limits the live tariff post; a failed post retries after three minutes. Not affiliated with Octopus Energy, Ohme or Shelly. Use at your own risk.
+v3 is a lighter rewrite of v2 to cut memory use (peak about 12 KB); v2 is in the git history. Tested on a Shelly Plus 1PM, firmware 1.7.6. The Shelly script engine has no Date.toISOString, so dates are done by hand. Shelly Cloud rate-limits the live tariff post; a failed post retries after three minutes. Not affiliated with Octopus Energy, Ohme or Shelly. Use at your own risk.
