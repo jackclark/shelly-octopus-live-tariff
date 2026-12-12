@@ -5,8 +5,11 @@ tariffUrl: "PASTE_YOUR_SHELLY_TARIFF_URL_HERE",
 // Octopus account > API access
 apiKey: "PASTE_YOUR_OCTOPUS_API_KEY_HERE",
 account: "A-XXXXXXXX",
-// Public Octopus product URL. Change the product code and the region letter (A here, before the last "/") to match your tariff.
-base: "https://api.octopus.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-A/",
+// Your tariff's public Octopus rates URL, ending in "/". Format:
+// https://api.octopus.energy/v1/products/PRODUCT_CODE/electricity-tariffs/TARIFF_CODE/
+// Find your tariff code (e.g. E-1R-<product>-<region letter>) on your Octopus account or bill,
+// or list them at https://api.octopus.energy/v1/products/PRODUCT_CODE/
+base: "PASTE_YOUR_OCTOPUS_TARIFF_URL_HERE",
 };
 let lastRun = 0, lastPence = -1, lastPost = 0, chargedBlk = -1;
 let tok = "", tokTs = 0, rates = {}, busy = 0;

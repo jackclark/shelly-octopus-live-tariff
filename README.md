@@ -11,7 +11,7 @@ Unit rate only. Shelly's live tariff takes a price and has no standing charge, s
 
 1. In Shelly Cloud, enable Live Tariff and copy the URL it gives you into `tariffUrl`.
 2. Put your Octopus API key and account number in `apiKey` and `account` (Octopus account, API access). Keep them out of any public copy.
-3. Check `base` matches your tariff and region (the letter before the last slash, A here).
+3. Set `base` to your tariff's public Octopus rates URL. The comment above it shows the format and where to find your tariff code.
 4. The script watches `switch:0` as the charger relay. Paste it into a script on a Shelly Gen2/3 device and enable "Run on startup".
 
 ## How the price is chosen
