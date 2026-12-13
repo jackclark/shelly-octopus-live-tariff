@@ -65,7 +65,7 @@ cb(d, null);
 }
 function getToken(cb) {
 let now = nowS();
-if (tok && now - tokTs < 3000) { cb(tok, null); return; }
+if (tok && now - tokTs < 3000) { let t0 = tok; Timer.set(1, false, function () { cb(t0, null); }); return; }
 gql("mutation($k:String!){obtainKrakenToken(input:{APIKey:$k}){token}}", { k: CONFIG.apiKey }, null, function (d, e) {
 if (e) { cb(null, e); return; }
 let t = d.data && d.data.obtainKrakenToken ? d.data.obtainKrakenToken.token : null;
@@ -169,7 +169,7 @@ highCount++;
 if (!charging && highCount >= 3) {
 charging = true;
 print("Charger drawing " + Math.round(w) + "W - checking rate");
-if (nowS() - lastRun >= 90) updateTariff();
+if (nowS() - lastRun >= 90) Timer.set(500, false, updateTariff);
 scheduleCheck(120);
 }
 } else {

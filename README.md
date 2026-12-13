@@ -24,4 +24,4 @@ Octopus bills a half-hour block at the cheap rate if the car charged at all in i
 
 ## Caveats
 
-v3 is a lighter rewrite of v2 to cut memory use (peak about 12 KB); v2 is in the git history. Tested on a Shelly Plus 1PM, firmware 1.7.6. The Shelly script engine has no Date.toISOString, so dates are done by hand. Shelly Cloud rate-limits the live tariff post; a failed post retries after three minutes. Not affiliated with Octopus Energy, Ohme or Shelly. Use at your own risk.
+v3 is a lighter rewrite of v2 to cut memory use (peak about 12 KB); v2 is in the git history. It also defers the rate check when the charger starts, so the call chain can no longer overflow the script stack ("Too much recursion"), which crashed earlier versions at the start of a charge. Tested on a Shelly Plus 1PM, firmware 1.7.6. The Shelly script engine has no Date.toISOString, so dates are done by hand. Shelly Cloud rate-limits the live tariff post; a failed post retries after three minutes. Not affiliated with Octopus Energy, Ohme or Shelly. Use at your own risk.
